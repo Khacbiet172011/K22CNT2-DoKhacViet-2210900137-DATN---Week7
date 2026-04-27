@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - VietAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body { background-color: #f4f4f4; font-family: 'Segoe UI', sans-serif; }
+        .checkout-container { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
+        .checkout-layout { display: grid; grid-template-columns: 1fr 400px; gap: 30px; }
+
+        /* Khối thông tin khách hàng */
+        .form-section { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .form-section h2 { margin-top: 0; margin-bottom: 25px; font-size: 22px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; box-sizing: border-box; }
+
+        /* Khối tóm tắt đơn hàng */
+        .order-summary { background: #000; color: #fff; padding: 30px; border-radius: 12px; height: fit-content; }
+        .order-summary h3 { margin-top: 0; color: #fff; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .summary-item { display: flex; justify-content: space-between; margin: 15px 0; font-size: 15px; color: #bbb; }
+        .summary-total { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 15px; border-top: 1px solid #333; font-size: 20px; font-weight: bold; color: #fff; }
+
+        .btn-confirm { width: 100%; padding: 18px; background: #fff; color: #000; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 30px; transition: 0.3s; text-transform: uppercase; }
+        .btn-confirm:hover { background: #e0e0e0; transform: scale(1.02); }
+
+        .payment-methods { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .method-item { border: 1px solid #444; padding: 10px; border-radius: 8px; text-align: center; cursor: pointer; font-size: 13px; transition: 0.3s; }
+        .method-item.active { background: #fff; color: #000; border-color: #fff; }
+
+        @media (max-width: 800px) { .checkout-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🚗 VIETAUTO</div>
+    <nav><a href="/cart">Quay lại giỏ hàng</a></nav>
+</header>
+
+<div class="checkout-container">
+    <div class="checkout-layout">
+        <div class="form-section">
+            <h2>Thông tin giao xe</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>Họ và tên người nhận</label>
+                    <input type="text" id="fullname" placeholder="Nguyễn Văn A" required>
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="tel" id="phone" placeholder="090xxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>Địa chỉ nhận xe</label>
+                    <input type="text" id="address" placeholder="Số nhà, tên đường, quận/huyện..." required>
+                </div>
+                <div class="form-group">
+                    <label>Ghi chú đơn hàng</label>
+                    <input type="text" id="note" placeholder="Ví dụ: Giao vào giờ hành chính">
+                </div>
+
+                <h2 style="margin-top: 40px;">Phương thức thanh toán</h2>
+                <div class="payment-methods">
+                    <div class="method-item active" onclick="selectMethod(this, 'cash')">Tiền mặt khi nhận xe</div>
+                    <div class="method-item" onclick="selectMethod(this, 'online')">Chuyển khoản / Thẻ</div>
+                </div>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h3>Đơn hàng của bạn</h3>
+            <div id="checkout-items-list">
+                </div>
+            
+            <div class="summary-item" style="margin-top: 20px;">
+                <span>Tạm tính:</span>
+                <span id="st-price">$0</span>
+            </div>
+            <div class="summary-item">
+                <span>Phí vận chuyển:</span>
+                <span>Miễn phí</span>
+            </div>
+            <div class="summary-total">
+                <span>Tổng cộng:</span>
+                <span id="tt-price">$0</span>
+            </div>
+
+            <button type="button" class="btn-confirm" onclick="submitOrder()">XÁC NHẬN ĐẶT HÀNG</button>
+            <p style="font-size: 11px; color: #666; margin-top: 15px; text-align: center;">
+                Bằng cách nhấn nút, bạn đồng ý với các điều khoản mua bán của VietAuto.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedPayment = 'cash';
+
+    function selectMethod(el, method) {
+        document.querySelectorAll('.method-item').forEach(i => i.classList.remove('active'));
+        el.classList.add('active');
+        selectedPayment = method;
+    }
+
+    async function loadCheckoutData() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        if (cart.length === 0) {
+            window.location.href = "/";
+            return;
+        }
+
+        const response = await fetch("/api/cars");
+        const allCars = await response.json();
+        const listHtml = document.getElementById('checkout-items-list');
+        let total = 0;
+
+        cart.forEach(item => {
+            const car = allCars.find(c => c.id == item.id);
+            if (car) {
+                const sub = car.price * (item.quantity || 1);
+                total += sub;
+                listHtml.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:10px;">
+                        <span>${car.name} x ${item.quantity || 1}</span>
+                        <span>$${sub.toLocaleString()}</span>
+                    </div>
+                `;
+            }
+        });
+
+        document.getElementById('st-price').innerText = `$${total.toLocaleString()}`;
+        document.getElementById('tt-price').innerText = `$${total.toLocaleString()}`;
+    }
+
+    async function submitOrder() {
+        const fullname = document.getElementById('fullname').value;
+        const phone = document.getElementById('phone').value;
+        const address = document.getElementById('address').value;
+
+        if (!fullname || !phone || !address) {
+            alert("Vui lòng điền đầy đủ thông tin giao hàng!");
+            return;
+        }
+
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        const res = await fetch("/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ 
+                cart: cart,
+                customer_info: { fullname, phone, address, payment: selectedPayment }
+            })
+        });
+
+        if (res.ok) {
+            alert("🎉 Đặt hàng thành công! Chúng tôi sẽ liên hệ bạn sớm.");
+            localStorage.removeItem('cart');
+            window.location.href = "/";
+        } else {
+            const err = await res.json();
+            alert("Lỗi: " + err.message);
+        }
+    }
+
+    window.onload = loadCheckoutData;
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>VietAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">🚗 VietAuto</div>
+
+    <nav>
+    <a href="/">Trang chủ</a>
+    <a href="/cart">Giỏ hàng</a>
+
+    {% if session.get('user') %}
+        <a href="/profile">👤 {{ session.get('user') }}</a>
+        <a href="/logout">Đăng xuất</a>
+    {% else %}
+        <a href="/login">Đăng nhập</a>
+        <a href="/register">Đăng ký</a>
+    {% endif %}
+</nav>
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+    <h1>Chào mừng đến với VietAuto</h1>
+    <p>Nơi mua bán ô tô uy tín, chất lượng</p>
+</section>
+
+<!-- FILTER -->
+<div class="filter">
+    <button onclick="filterBrand('All')">Tất cả</button>
+    <button onclick="filterBrand('Audi')">Audi</button>
+    <button onclick="filterBrand('Bugatti')">Bugatti</button>
+    <button onclick="filterBrand('Chevrolet')">Chevrolet</button>
+    <button onclick="filterBrand('Ford')">Ford</button>
+    <button onclick="filterBrand('Honda')">Honda</button>
+    <button onclick="filterBrand('Hyundai')">Hyundai</button>
+    <button onclick="filterBrand('Kia')">Kia</button>
+    <button onclick="filterBrand('Lexus')">Lexus</button>
+    <button onclick="filterBrand('Mazda')">Mazda</button>
+    <button onclick="filterBrand('Mercedes')">Mercedes</button>
+</div>
+
+<!-- DANH SÁCH XE -->
+<div class="container" id="car-list"></div>
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

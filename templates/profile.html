@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin cá nhân - VietAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            background: #f4f4f4;
+        }
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 20px;
+        }
+        .profile-box {
+            background: white;
+            padding: 40px;
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .profile-box h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .info-group {
+            margin-bottom: 20px;
+        }
+        .info-group label {
+            font-weight: bold;
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .info-group p {
+            margin: 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .back-btn:hover {
+            background: #1e7e34;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🚗 VietAuto</div>
+    <nav>
+        <a href="/">Trang chủ</a>
+        <a href="/cart">Giỏ hàng</a>
+        {% if session.get('user') %}
+            <a href="/profile">👤 {{ session.get('user') }}</a>
+            <a href="/logout">Đăng xuất</a>
+        {% endif %}
+    </nav>
+</header>
+
+<div class="profile-container">
+    <div class="profile-box">
+        <h2>👤 Thông Tin Cá Nhân</h2>
+        
+        <div class="info-group">
+            <label>Tên đăng nhập:</label>
+            <p>{{ user.username }}</p>
+        </div>
+        
+        <div class="info-group">
+            <label>Email liên hệ:</label>
+            <p>{{ user.email }}</p>
+        </div>
+        
+        <div class="info-group">
+            <label>Loại tài khoản:</label>
+            <p>
+                {% if user.role == 'admin' %} Quản trị viên
+                {% elif user.role == 'seller' %} Người bán hàng
+                {% else %} Khách hàng
+                {% endif %}
+            </p>
+        </div>
+        
+        <div class="info-group">
+            <label>Ngày tham gia:</label>
+            <p>{{ user.created_at.strftime('%d/%m/%Y %H:%M:%S') if user.created_at else 'Không rõ' }}</p>
+        </div>
+
+        <a href="/" class="back-btn">Quay lại trang chủ</a>
+    </div>
+</div>
+
+</body>
+</html>

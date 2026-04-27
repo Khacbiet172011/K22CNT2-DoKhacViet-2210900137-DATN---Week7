@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết đơn hàng #{{ order.id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 40px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #333; margin-bottom: 20px; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .info-box { margin-bottom: 30px; padding: 15px; background: #e9ecef; border-radius: 5px; }
+        .info-box p { margin: 5px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #dee2e6; }
+        th { background-color: #007bff; color: white; }
+        .back-btn { display: inline-block; margin-top: 20px; text-decoration: none; color: white; background: #6c757d; padding: 10px 15px; border-radius: 5px; }
+        .back-btn:hover { background: #5a6268; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Chi tiết đơn hàng #{{ order.id }}</h2>
+    
+    <div class="info-box">
+        <p><strong>Khách hàng:</strong> {{ order.fullname }}</p>
+        <p><strong>Số điện thoại:</strong> {{ order.phone }}</p>
+        <p><strong>Địa chỉ:</strong> {{ order.address }}</p>
+        <p><strong>Tổng tiền:</strong> ${{ "{:,.2f}".format(order.total) }}</p>
+        <p><strong>Trạng thái:</strong> {{ order.status.upper() }}</p>
+    </div>
+
+    <h3>Sản phẩm đã đặt</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Tên xe</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>${{ "{:,.2f}".format(item.unit_price) }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ "{:,.2f}".format(item.price * item.quantity) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="/admin" class="back-btn">⬅ Quay lại trang Quản trị</a>
+</div>
+
+</body>
+</html>

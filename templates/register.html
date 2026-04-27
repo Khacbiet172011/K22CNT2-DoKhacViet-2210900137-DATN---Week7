@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đăng ký - VietAuto</title>
+<link rel="stylesheet" href="/static/css/style.css">
+
+<style>
+body {
+    background: linear-gradient(135deg, #28a745, #00c851);
+}
+
+.auth-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-box {
+    background: white;
+    padding: 40px;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background: #28a745;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.auth-btn:hover {
+    background: #1e7e34;
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-container">
+    <div class="auth-box">
+
+        <h2>📝 Đăng ký</h2>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            <input type="text" name="username" placeholder="👤 Tài khoản" required>
+            <input type="password" name="password" placeholder="🔑 Mật khẩu" required>
+
+            <button class="auth-btn">Đăng ký</button>
+        </form>
+
+        <p>
+            Đã có tài khoản?
+            <a href="/login">Đăng nhập</a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

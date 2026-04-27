@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Kho Xe - VietAuto</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; display: flex; }
+        .sidebar { width: 250px; background: #343a40; color: white; height: 100vh; padding-top: 20px; position: fixed; }
+        .sidebar h2 { text-align: center; color: #ffc107; }
+        .sidebar a { display: block; color: #c2c7d0; padding: 15px 20px; text-decoration: none; border-bottom: 1px solid #4f5962; }
+        .sidebar a:hover, .sidebar a.active { background: #007bff; color: white; }
+        .main-content { margin-left: 250px; padding: 30px; width: calc(100% - 250px); }
+        
+        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn-add { background: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #dee2e6; }
+        th { background: #007bff; color: white; }
+        img.car-img { width: 80px; height: 50px; object-fit: cover; border-radius: 4px; }
+        .btn-delete { background: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🚗 VietAuto Admin</h2>
+        <a href="/admin">📊 Tổng quan & Đơn hàng</a>
+        <a href="/admin/cars" class="active">🚙 Quản lý Kho Xe</a>
+        <a href="/" target="_blank">🌐 Xem trang web</a>
+        <a href="/logout">🚪 Đăng xuất</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header-flex">
+            <h1>Danh Sách Xe Trong Kho</h1>
+            <a href="/admin/add_car" class="btn-add">+ Thêm Xe Mới</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Hình ảnh</th>
+                    <th>Tên xe</th>
+                    <th>Hãng</th>
+                    <th>Loại</th>
+                    <th>Giá bán</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for car in cars %}
+                <tr>
+                    <td>#{{ car.id }}</td>
+                    <td><img src="{{ car.image_url }}" class="car-img" alt="Ảnh xe"></td>
+                    <td><strong>{{ car.name }}</strong></td>
+                    <td>{{ car.brand }}</td>
+                    <td>{{ car.category }}</td>
+                    <td>${{ "{:,.2f}".format(car.price) }}</td>
+                    <td>
+                        <div style="display: flex; gap: 5px;">
+                            <a href="/admin/edit_car/{{ car.id }}" style="background: #ffc107; color: black; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 13.3px;">Sửa</a>
+                            
+                            <form action="/admin/delete_car/{{ car.id }}" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa chiếc xe này không?');">
+                                <button type="submit" class="btn-delete">Xóa</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

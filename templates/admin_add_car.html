@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Xe Mới - VietAuto</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 40px; }
+        .form-container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #333; margin-top: 0; border-bottom: 2px solid #28a745; padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="text"], input[type="number"], select, textarea, input[type="file"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-submit { width: 100%; background: #28a745; color: white; border: none; padding: 12px; font-size: 16px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .btn-submit:hover { background: #218838; }
+        .back-link { display: inline-block; margin-top: 20px; text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Thêm Ô Tô Mới Vào Kho</h2>
+    
+    <form action="/admin/add_car" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Tên xe (Model):</label>
+            <input type="text" name="name" required placeholder="Ví dụ: Audi R8 V10">
+        </div>
+        
+        <div class="form-group">
+            <label>Giá bán ($):</label>
+            <input type="number" name="price" step="0.01" required placeholder="Ví dụ: 150000">
+        </div>
+
+        <div style="display: flex; gap: 20px;">
+            <div class="form-group" style="flex: 1;">
+                <label>Hãng sản xuất:</label>
+                <select name="brand_id" required>
+                    {% for brand in brands %}
+                    <option value="{{ brand.id }}">{{ brand.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group" style="flex: 1;">
+                <label>Kiểu dáng (Category):</label>
+                <select name="category_id" required>
+                    {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Mô tả ngắn gọn:</label>
+            <textarea name="description" rows="3" placeholder="Nhập mô tả xe..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Tải ảnh xe lên:</label>
+            <input type="file" name="image" accept="image/*" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Lưu vào cơ sở dữ liệu</button>
+    </form>
+    
+    <a href="/admin/cars" class="back-link">⬅ Quay lại danh sách</a>
+</div>
+
+</body>
+</html>

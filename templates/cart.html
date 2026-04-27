@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - VietAuto</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* =========================================
+           CSS NÂNG CẤP LUXURY BLACK & WHITE
+           ========================================= */
+        body { 
+            background-color: #f8f9fa; 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            margin: 0;
+        }
+        
+        .cart-container { 
+            max-width: 1150px; 
+            margin: 60px auto; 
+            padding: 0 25px; 
+        }
+
+        .cart-header-title { 
+            font-size: 32px; 
+            font-weight: 800; 
+            margin-bottom: 40px; 
+            color: #111; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            border-left: 5px solid #000;
+            padding-left: 15px;
+        }
+
+        .cart-layout { 
+            display: grid; 
+            grid-template-columns: 1fr 380px; 
+            gap: 40px; 
+            align-items: start;
+        }
+
+        /* KHỐI DANH SÁCH SẢN PHẨM */
+        .cart-items-section { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; 
+        }
+        
+        .cart-item { 
+            display: flex; 
+            align-items: center; 
+            background: #fff; 
+            padding: 25px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            border: 1px solid #efefef;
+        }
+        
+        .cart-item:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08); 
+        }
+        
+        .cart-item img { 
+            width: 180px; 
+            height: 110px; 
+            object-fit: cover; 
+            border-radius: 12px; 
+            background: #f4f4f4;
+        }
+        
+        .item-details { 
+            flex: 1; 
+            padding: 0 30px; 
+        }
+        
+        .item-details h4 { 
+            margin: 0 0 8px 0; 
+            font-size: 22px; 
+            color: #1a1a1a; 
+            font-weight: 700; 
+        }
+        
+        .item-details p { 
+            margin: 0; 
+            color: #888; 
+            font-size: 14px; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .item-price { 
+            font-size: 19px; 
+            font-weight: 600; 
+            color: #333; 
+            margin-top: 15px; 
+            display: block; 
+        }
+
+        /* KHỐI ĐIỀU KHIỂN SỐ LƯỢNG MÀU ĐEN (LUXURY) */
+        .item-actions { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 15px; 
+            min-width: 140px;
+        }
+        
+        .qty-box { 
+            display: flex; 
+            align-items: center; 
+            background: #000; 
+            border-radius: 10px; 
+            height: 45px;
+            padding: 0 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .qty-box button { 
+            width: 35px; 
+            height: 35px; 
+            border: none; 
+            background: transparent; 
+            color: #fff; 
+            cursor: pointer; 
+            font-size: 22px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .qty-box button:hover { color: #aaa; }
+
+        .qty-box span { 
+            width: 45px; 
+            text-align: center; 
+            font-weight: 700; 
+            color: #fff; 
+            font-size: 18px;
+        }
+
+        .btn-remove { 
+            background: none; 
+            border: none; 
+            color: #bbb; 
+            cursor: pointer; 
+            font-size: 11px; 
+            font-weight: 700;
+            text-transform: uppercase; 
+            letter-spacing: 1.5px;
+            transition: color 0.2s;
+        }
+        
+        .btn-remove:hover { 
+            color: #ff4757; 
+            text-decoration: line-through; 
+        }
+
+        /* TÓM TẮT THANH TOÁN */
+        .summary-section { 
+            background: #fff; 
+            padding: 35px; 
+            border-radius: 24px; 
+            box-shadow: 0 15px 50px rgba(0,0,0,0.06); 
+            height: fit-content;
+            position: sticky; 
+            top: 40px; 
+            border: 1px solid #f0f0f0;
+        }
+        
+        .summary-section h3 { 
+            margin: 0 0 25px 0; 
+            font-size: 24px; 
+            color: #111; 
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        
+        .summary-row { 
+            display: flex; 
+            justify-content: space-between; 
+            margin: 18px 0; 
+            color: #666; 
+            font-size: 16px; 
+        }
+        
+        .summary-total { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-top: 30px; 
+            padding-top: 20px; 
+            border-top: 2px dashed #eee; 
+            font-size: 24px; 
+            font-weight: 900; 
+            color: #000; 
+        }
+
+        .btn-checkout { 
+            width: 100%; 
+            padding: 20px; 
+            background: #000; 
+            color: white; 
+            border: none; 
+            border-radius: 14px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            margin-top: 35px; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+        }
+        
+        .btn-checkout:hover { 
+            background: #333; 
+            transform: scale(1.03); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* TRẠNG THÁI TRỐNG */
+        .cart-empty { 
+            text-align: center; 
+            padding: 120px 20px; 
+            background: #fff; 
+            border-radius: 24px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+        }
+        
+        .btn-back { 
+            display: inline-block; 
+            margin-top: 30px; 
+            padding: 18px 40px; 
+            background: #000; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 950px) {
+            .cart-layout { grid-template-columns: 1fr; }
+            .cart-item { flex-direction: column; text-align: center; }
+            .item-details { padding: 20px 0; }
+            .item-actions { width: 100%; flex-direction: row; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo" style="font-weight: 900; font-size: 26px; letter-spacing: -1px;">🚗 VIETAUTO</div>
+    <nav>
+        <a href="/">Trang chủ</a>
+        <a href="/cart" style="font-weight: bold; border-bottom: 2px solid #000;">Giỏ hàng</a>
+        {% if session.get('user') %}
+            <span style="color: #888; font-size: 14px; margin-left: 15px;">Chào, <strong>{{ session.get('user') }}</strong></span>
+            <a href="/logout">Thoát</a>
+        {% else %}
+            <a href="/login">Đăng nhập</a>
+        {% endif %}
+    </nav>
+</header>
+
+<div class="cart-container">
+    <div id="cart-active" style="display:none;">
+        <h1 class="cart-header-title">Giỏ hàng của bạn</h1>
+        <div class="cart-layout">
+            <div class="cart-items-section" id="cart-list-html">
+                </div>
+
+            <div class="summary-section">
+                <h3>Chi tiết thanh toán</h3>
+                <div class="summary-row">
+                    <span>Tạm tính</span>
+                    <strong id="subtotal" style="color: #111;">$0</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Vận chuyển (Showroom)</span>
+                    <span style="color: #27ae60; font-weight: 700;">MIỄN PHÍ</span>
+                </div>
+                <div class="summary-total">
+                    <span>Tổng tiền</span>
+                    <span id="total-price">$0</span>
+                </div>
+                
+                <button class="btn-checkout" onclick="goToCheckout()">Tiến hành thanh toán</button>
+                
+                <center>
+                    <a href="/" style="display:block; margin-top:25px; color:#aaa; text-decoration:none; font-size:12px; font-weight: 700; letter-spacing: 1px;">
+                        ← QUAY LẠI CHỌN THÊM XE
+                    </a>
+                </center>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-empty-msg" class="cart-empty" style="display:none;">
+        <div style="font-size: 100px; margin-bottom: 20px;">🎒</div>
+        <h2 style="color: #1a1a1a; font-size: 32px; font-weight: 800;">Giỏ hàng trống!</h2>
+        <p style="color: #999; font-size: 16px;">Có vẻ như bạn chưa chọn được mẫu xe nào cho bộ sưu tập của mình.</p>
+        <a href="/" class="btn-back">XEM SHOWROOM NGAY</a>
+    </div>
+</div>
+
+<script>
+    // 1. Hàm load giỏ hàng và đồng bộ với Database
+    async function loadCartData() {
+        try {
+            const response = await fetch("/api/cars");
+            const allCars = await response.json();
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartActive = document.getElementById('cart-active');
+            const cartEmpty = document.getElementById('cart-empty-msg');
+            const cartListHtml = document.getElementById('cart-list-html');
+
+            if (cart.length === 0) {
+                cartActive.style.display = 'none';
+                cartEmpty.style.display = 'block';
+                return;
+            }
+
+            cartEmpty.style.display = 'none';
+            cartActive.style.display = 'block';
+            cartListHtml.innerHTML = '';
+
+            let grandTotal = 0;
+
+            cart.forEach((item, index) => {
+                const car = allCars.find(c => c.id == item.id);
+                if (car) {
+                    const qty = item.quantity || 1;
+                    const subtotal = car.price * qty;
+                    grandTotal += subtotal;
+
+                    cartListHtml.innerHTML += `
+                        <div class="cart-item">
+                            <img src="${car.image}" alt="${car.name}">
+                            <div class="item-details">
+                                <h4>${car.name}</h4>
+                                <p>Hãng xe: <strong>${car.brand}</strong></p>
+                                <span class="item-price">$${car.price.toLocaleString()}</span>
+                            </div>
+                            <div class="item-actions">
+                                <div class="qty-box">
+                                    <button onclick="updateQuantity(${index}, -1)">−</button>
+                                    <span>${qty}</span>
+                                    <button onclick="updateQuantity(${index}, 1)">+</button>
+                                </div>
+                                <button class="btn-remove" onclick="deleteItem(${index})">Xóa bỏ</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            document.getElementById('subtotal').innerText = `$${grandTotal.toLocaleString()}`;
+            document.getElementById('total-price').innerText = `$${grandTotal.toLocaleString()}`;
+        } catch (err) {
+            console.error("Lỗi khi nạp giỏ hàng:", err);
+        }
+    }
+
+    // 2. Tăng/Giảm số lượng (Màu đen Luxury)
+    function updateQuantity(index, delta) {
+        let cart = JSON.parse(localStorage.getItem('cart'));
+        cart[index].quantity = (cart[index].quantity || 1) + delta;
+        
+        if (cart[index].quantity < 1) cart[index].quantity = 1;
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+        loadCartData();
+    }
+
+    // 3. Xóa sản phẩm khỏi giỏ
+    function deleteItem(index) {
+        if (confirm("Bạn muốn gỡ chiếc xe này khỏi giỏ hàng?")) {
+            let cart = JSON.parse(localStorage.getItem('cart'));
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCartData();
+        }
+    }
+
+    // 4. Chuyển hướng thanh toán
+    function goToCheckout() {
+        // Kiểm tra xem đã đăng nhập chưa (thông qua session Flask nếu cần)
+        window.location.href = "/checkout-page";
+    }
+
+    // Khởi động khi mở trang
+    window.onload = loadCartData;
+</script>
+
+</body>
+</html>
